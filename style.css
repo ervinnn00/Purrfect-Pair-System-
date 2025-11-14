@@ -1,0 +1,529 @@
+/* --- Reset and Base --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #f9f9f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: #333;
+}
+
+/* --- Header --- */
+.header {
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #ff6f61;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links li a {
+    font-weight: 600;
+    padding: 0.25rem 0.5rem;
+    transition: color 0.3s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-links li a.active,
+.nav-links li a:hover {
+    color: #ff6f61;
+    border-bottom: 2px solid #ff6f61;
+}
+
+/* --- Main Content & Pet Lists --- */
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.pet-category {
+    margin-bottom: 3rem;
+}
+
+.pet-section-title {
+    font-size: 2rem;
+    color: #ff6f61;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #ffe6e1;
+}
+
+.pet-list {
+    display: grid;
+    /* Responsive grid: 1 col on small, 2 on medium, 3 on large */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border-radius: 15px;
+    padding: 1.25rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column; /* Ensures footer buttons align */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.pet-photo {
+    width: 100%;
+    height: 250px; /* Fixed height for uniform cards */
+    object-fit: cover; /* This crops the image nicely */
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.card h3 {
+    margin-bottom: 0.5rem;
+    color: #ff6f61;
+    font-size: 1.4rem;
+}
+
+.card p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.card .pet-description {
+    font-size: 0.9rem;
+    color: #777;
+    flex-grow: 1; /* Pushes the button to the bottom */
+    margin-bottom: 1rem;
+}
+
+.no-records {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #666;
+    margin-top: 2rem;
+    padding: 1rem;
+}
+
+/* --- Buttons (Adopt, Delete, Add) --- */
+
+.adopt-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: #ff6f61;
+    color: #fff;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 30px;
+    font-weight: 800;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: auto; /* Pushes itself to the bottom */
+}
+
+.adopt-btn:hover {
+    background-color: #e65c53;
+}
+
+.add-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #ff6f61;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.add-btn:hover {
+    background-color: #e65c50; 
+}
+
+.delete-btn-container {
+    margin-top: auto; /* Pushes to the bottom */
+}
+
+.delete-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: #aaa;
+    color: #fff;
+    padding: 0.6rem 1rem;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+    margin-top: 1rem;
+}
+.delete-btn:hover {
+    background-color: #c0392b;
+}
+
+
+/* --- Admin Page (pets.php) --- */
+.header-container {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 1.5rem;
+}
+.header-container h2 {
+    color: #ff6f61;
+    font-size: 2rem;
+    margin: 0; 
+}
+
+.admin-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+.filter-btn {
+    padding: 0.5rem 1rem;
+    background: #fff;
+    color: #ff6f61;
+    border: 1px solid #ffe6e1;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.filter-btn:hover,
+.filter-btn.active {
+    background: #ff6f61;
+    color: #fff;
+    border-color: #ff6f61;
+}
+
+
+/* --- Forms --- */
+.form-section {
+    max-width: 600px;
+    background: #fff;
+    margin: 3rem auto;
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+}
+
+.form-section h2 {
+    margin-bottom: 1.5rem;
+    color: #ff6f61;
+    text-align: center;
+}
+
+.adopt-form label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+    color: #444;
+}
+
+/* Original Input Styling Block (Provides base width and box-sizing) */
+.adopt-form input[type="text"],
+.adopt-form input[type="email"],
+.adopt-form input[type="tel"],
+.adopt-form input[type="number"],
+.adopt-form input[type="password"],
+.adopt-form select,
+.adopt-form textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    font-family: 'Montserrat', sans-serif;
+    background: #fdfdfd;
+}
+.adopt-form input[type="text"]:focus,
+.adopt-form input[type="email"]:focus,
+.adopt-form input[type="tel"]:focus,
+.adopt-form input[type="number"]:focus,
+.adopt-form input[type="password"]:focus,
+.adopt-form select:focus,
+.adopt-form textarea:focus {
+    border-color: #ff6f61;
+    outline: none;
+    background: #fff;
+}
+
+.adopt-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.adopt-form button {
+    display: block;
+    width: 100%;
+    background-color: #ff6f61;
+    border: none;
+    padding: 0.9rem;
+    font-size: 1.1rem;
+    color: #fff;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+}
+
+.adopt-form button:hover {
+    background-color: #e65c53;
+}
+
+.form-error {
+    color: red; 
+    margin-bottom: 1rem; 
+    text-align: center; 
+    font-weight: 600;
+    background: #ffe6e1;
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid red;
+}
+
+/* --- Status Check Page Styles (Added for visual consistency) --- */
+.status-results-title {
+    color: #ff6f61;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+.status-result-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.status-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+.status-card h3 {
+    font-size: 1.3rem;
+    color: #444;
+    margin-bottom: 0.5rem;
+}
+
+.status-card strong {
+    color: #ff6f61;
+}
+
+/* --- Append to style.css --- */
+
+/* Styles for the Pet Status Badge on Homepage (index.php) */
+.status-badge-mini {
+    display: inline-block;
+    padding: 2px 8px;
+    margin-left: 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: white;
+    vertical-align: middle;
+}
+
+.status-available {
+    background-color: #2ecc71; /* Green */
+}
+
+.status-adopted {
+    background-color: #c0392b; /* Red */
+}
+
+/* Style for the disabled Adopted button on the homepage */
+.adopt-btn.adopted-btn {
+    background-color: #aaa; /* Greyed out */
+    cursor: not-allowed;
+    pointer-events: none; /* Ensure no click */
+    font-size: 1.5rem; /* Make it a bit smaller than the main Adopt Me button */
+    padding: 0.75rem 2rem;
+}
+
+/* Re-use admin status styling for pets.php */
+.status-adopted {
+    background-color: #c0392b; /* Red */
+    color: white;
+}
+.status-available {
+    background-color: #27ae60; /* Green */
+    color: white;
+}
+
+.status-pending {
+    background-color: #f39c12; /* Orange */
+}
+
+.status-approved {
+    background-color: #27ae60; /* Green */
+}
+
+.status-reject {
+    background-color: #c0392b; /* Red */
+}
+
+.status-results p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 0.5rem;
+}
+
+.status-results hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 1rem 0;
+}
+
+
+/* --- Admin Requests Table Styles --- */
+.table-container {
+    overflow-x: auto;
+    background: #fff;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.admin-container table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px; /* Ensure readability on smaller screens */
+}
+
+.admin-container th, .admin-container td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.9rem;
+}
+
+.admin-container th {
+    background-color: #f7f7f7;
+    color: #ff6f61;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.reason-cell {
+    max-width: 250px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-container tr:hover {
+    background-color: #fff5f5;
+}
+
+.action-links a {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-right: 5px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    transition: opacity 0.3s;
+}
+
+.action-approve {
+    background-color: #2ecc71;
+    color: white;
+}
+
+.action-reject {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.action-pending {
+    background-color: #f1c40f;
+    color: #333;
+}
+
+.action-links a:hover {
+    opacity: 0.8;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #fff;
+    padding: 1.5rem 0;
+    text-align: center;
+    color: #aaa;
+    font-size: 0.9rem;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
+    margin-top: 3rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .nav-links {
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .pet-list {
+        /* Stack to 1 column on mobile */
+        grid-template-columns: 1fr;
+    }
+    .form-section {
+        padding: 1.5rem;
+    }
+    .header-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .admin-container td, .admin-container th {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+}
